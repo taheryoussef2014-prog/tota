@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOTA | Solar Robot Control</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-bot">🤖</div>
+        <div class="brand-name">TOTA</div>
+        <div class="brand-sub">SMART SOLAR ROBOT</div>
+      </div>
+      <nav class="nav">
+        <button class="nav-link active" data-page="home"><span>⌂</span> Overview</button>
+        <button class="nav-link" data-page="controls"><span>🎮</span> Controls</button>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Settings</button>
+        <button class="nav-link" data-page="activities"><span>✦</span> Activities</button>
+        <button class="nav-link" data-page="design"><span>▣</span> Robot Design</button>
+      </nav>
+      <div class="solar-card">
+        <div class="solar-title"><span class="sun">☀</span> Solar power</div>
+        <div class="battery-row"><div class="battery"><div class="battery-fill" id="batteryFill"></div></div><b id="batteryText">92%</b></div>
+        <small>Powered by the sun 🌿</small>
+      </div>
+      <div class="sidebar-foot">TOTA <span>•</span> SMART <span>•</span> SOLAR</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="connection"><i></i> Connected <span>⌁</span></div>
+        <div class="ready">🚀 <b>TOTA is ready!</b><small>Demo interface</small></div>
+        <button class="theme-switch" id="topTheme" aria-label="Toggle theme">☼ <span>◐</span> ☾</button>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="page-heading"><div><p class="eyebrow">CONTROL CENTER</p><h1>Welcome back, <em>Commander.</em></h1><p class="muted">Your solar-powered robot is ready for its next mission.</p></div><div class="live-pill"><i></i> SYSTEM ONLINE</div></div>
+        <div class="dashboard-grid">
+          <article class="panel controls-panel">
+            <div class="panel-head"><div class="panel-icon">🎮</div><div><h2>Controls</h2><p>Speed & robot mood</p></div><span class="corner-mark">〰</span></div>
+            <div class="speed-label"><span>Robot speed</span><strong id="speedValue">70%</strong></div>
+            <input id="speedSlider" class="range" type="range" min="0" max="100" value="70">
+            <div class="mood-title">Robot mood</div>
+            <div class="moods">
+              <button class="mood selected" data-mood="Happy"><span>😄</span>Happy</button>
+              <button class="mood" data-mood="Sad"><span>😞</span>Sad</button>
+              <button class="mood" data-mood="Surprised"><span>😮</span>Surprised</button>
+            </div>
+          </article>
+
+          <article class="panel robot-panel">
+            <div class="panel-head"><div class="panel-icon">⬡</div><div><h2>Robot design</h2><p>Your TOTA companion</p></div><span class="corner-mark">⟋⟋</span></div>
+            <div class="robot-stage">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+              <div class="robot-emoji" id="robotFace">🤖</div>
+              <div class="robot-name">TOTA</div>
+            </div>
+            <div class="health-list"><div><span>☀ Solar panel</span><b>✓</b></div><div><span>▰ Battery</span><b>✓</b></div><div><span>⚙ Motors</span><b>✓</b></div><div><span>◉ Wheels</span><b>✓</b></div></div>
+          </article>
+
+          <article class="panel activities-panel">
+            <div class="panel-head"><div class="panel-icon orange">✦</div><div><h2>Activities</h2><p>Move and have fun!</p></div><span class="corner-mark">⟋⟋</span></div>
+            <div class="direction-pad">
+              <button data-action="Forward">↑<small>Forward</small></button>
+              <button data-action="Backward">↓<small>Backward</small></button>
+              <button data-action="Left">←<small>Left</small></button>
+              <button data-action="Right">→<small>Right</small></button>
+            </div>
+            <button class="dance-button" data-action="Dance">✦ <span>Dance mode</span> ♪</button>
+          </article>
+
+          <article class="panel settings-panel">
+            <div class="panel-head"><div class="panel-icon">⚙</div><div><h2>Settings</h2><p>Make it yours</p></div><span class="corner-mark">⟋⟋</span></div>
+            <div class="settings-columns">
+              <div><h3>Appearance</h3><div class="theme-options"><button class="theme-choice chosen" data-theme="dark">☾<small>Dark</small></button><button class="theme-choice" data-theme="light">☼<small>Light</small></button></div></div>
+              <div><h3>Accent color</h3><div class="swatches"><button class="swatch purple chosen" data-color="purple" aria-label="Purple"></button><button class="swatch orange" data-color="orange" aria-label="Orange"></button><button class="swatch blue" data-color="blue" aria-label="Blue"></button><button class="swatch pink" data-color="pink" aria-label="Pink"></button></div><p class="setting-note">Choose your TOTA style</p></div>
+            </div>
+          </article>
+        </div>
+        <div class="footer-line"><span>POWERED BY THE SUN 🌿</span><b>TOTA <i>•</i> SMART <i>•</i> SOLAR <i>•</i> FRIENDLY</b><span>A GREENER FUTURE</span></div>
+      </section>
+
+      <section class="page" id="page-controls">
+        <div class="page-heading"><div><p class="eyebrow">PILOT TOTA</p><h1>Robot <em>Controls</em></h1><p class="muted">Adjust speed and choose how TOTA feels.</p></div></div>
+        <div class="panel single-panel"><h2>Speed control</h2><div class="speed-label"><span>Current speed</span><strong id="speedValueLarge">70%</strong></div><input id="speedSliderLarge" class="range" type="range" min="0" max="100" value="70"><h2 class="spaced">Choose a mood</h2><div class="moods large"><button class="mood selected" data-mood="Happy"><span>😄</span>Happy</button><button class="mood" data-mood="Sad"><span>😞</span>Sad</button><button class="mood" data-mood="Surprised"><span>😮</span>Surprised</button></div><p class="hint">These controls are currently a visual demo. Hardware connection comes next.</p></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><p class="eyebrow">PERSONALIZE</p><h1>App <em>Settings</em></h1><p class="muted">Choose the look and feel of your dashboard.</p></div></div>
+        <div class="panel single-panel"><h2>Theme</h2><div class="theme-options"><button class="theme-choice chosen" data-theme="dark">☾<small>Dark mode</small></button><button class="theme-choice" data-theme="light">☼<small>Light mode</small></button></div><h2 class="spaced">Accent color</h2><div class="swatches big"><button class="swatch purple chosen" data-color="purple"></button><button class="swatch orange" data-color="orange"></button><button class="swatch blue" data-color="blue"></button><button class="swatch pink" data-color="pink"></button></div></div>
+      </section>
+
+      <section class="page" id="page-activities">
+        <div class="page-heading"><div><p class="eyebrow">LET'S MOVE</p><h1>TOTA <em>Activities</em></h1><p class="muted">Choose a movement for your robot.</p></div></div>
+        <div class="panel single-panel"><div class="direction-pad large-pad"><button data-action="Forward">↑<small>Forward</small></button><button data-action="Backward">↓<small>Backward</small></button><button data-action="Left">←<small>Left</small></button><button data-action="Right">→<small>Right</small></button></div><button class="dance-button wide" data-action="Dance">✦ <span>Start dancing</span> ♪</button><p class="hint">Movement buttons are demo actions until the robot controller is connected.</p></div>
+      </section>
+
+      <section class="page" id="page-design">
+        <div class="page-heading"><div><p class="eyebrow">MEET YOUR ROBOT</p><h1>Robot <em>Design</em></h1><p class="muted">A solar-powered friend built for a greener future.</p></div></div>
+        <div class="panel design-detail"><div class="robot-stage big-stage"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="robot-emoji" id="robotFaceLarge">🤖</div><div class="robot-name">TOTA</div></div><div><h2>Meet TOTA</h2><p class="muted">TOTA uses energy from its solar panel to charge a battery. The battery powers the motors that move the wheels.</p><div class="health-list detail-list"><div><span>☀ Solar energy</span><b>✓</b></div><div><span>▰ Rechargeable battery</span><b>✓</b></div><div><span>⚙ Drive motors</span><b>✓</b></div><div><span>◉ Four-wheel movement</span><b>✓</b></div></div><p class="hint">This is a placeholder illustration. We can replace it with your actual robot photo.</p></div></div>
+      </section>
+      <div class="toast" id="toast">TOTA received your command</div>
+    </main>
+  </div>
+</body>
+</html>
